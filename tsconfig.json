@@ -1,8 +1,8 @@
 {
   "compilerOptions": {
     "target": "ESNext", // Set the JavaScript version to the latest features (e.g., async/await, optional chaining)
-    "module": "CommonJS", // Compile as CommonJS (Node's traditional module system)
-    "moduleResolution": "Node", // Resolve modules like Node.js (classic CommonJS resolution)
+    "module": "NodeNext", // Compile as CommonJS (Node's traditional module system)
+    "moduleResolution": "NodeNext", // Resolve modules like Node.js (classic CommonJS resolution)
     "esModuleInterop": true, // Allow default imports from CommonJS modules (enables compatibility with require-style modules)
     "forceConsistentCasingInFileNames": true, // Ensure file imports match exact casing (helps on case-sensitive file systems)
     "noImplicitAny": true, // Prevent variables/functions from implicitly having the 'any' type
@@ -13,10 +13,6 @@
     "outDir": "dist", // Directory where compiled JS files will be emitted
     "rootDir": "src" // Root folder containing source files
   },
-  "include": [
-    "src"
-  ], // Include all files under the 'src' folder for compilation
-  "exclude": [
-    "node_modules"
-  ] // Exclude 'node_modules' from the compilation process
+  "include": ["src"], // Include all files under the 'src' folder for compilation
+  "exclude": ["node_modules"] // Exclude 'node_modules' from the compilation process
 }
