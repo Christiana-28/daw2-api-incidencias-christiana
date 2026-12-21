@@ -3,13 +3,20 @@ import type {
   IIncident,
 } from '../interfaces/incident.interface.js';
 import * as incidentRepository from '../repositories/incident.repository.js';
+import { HttpError } from '../errors/http.error.js';
 
 export const getAllIncidents = (): IIncident[] => {
   return incidentRepository.findAll();
 };
 
-export const getIncidentById = (id: number): IIncident | undefined => {
-  return incidentRepository.findById(id);
+export const getIncidentById = (id: number): IIncident => {
+  const incident = incidentRepository.findById(id);
+
+  if (!incident) {
+    throw new HttpError('Incident not found', 404);
+  }
+
+  return incident;
 };
 
 export const createIncident = (input: CreateIncidentInput): IIncident => {
@@ -20,7 +27,7 @@ export const createIncident = (input: CreateIncidentInput): IIncident => {
     .find((incident) => incident.title.toLowerCase() === title.toLowerCase());
 
   if (existingIncident) {
-    throw new Error('An incident with this title already exists');
+    throw new HttpError('An incident with this title already exists', 409);
   }
 
   return incidentRepository.create({

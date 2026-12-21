@@ -1,30 +1,18 @@
-import express, {
-  type Request,
-  type Response,
-  type NextFunction,
-} from 'express';
+import express from 'express';
 import incidentRoutes from './routes/incident.routes.js';
+import { errorMiddleware } from './middlewares/error.middleware.js';
 
 const app = express();
 
 app.use(express.json());
 
-app.get('/health', (_req: Request, res: Response): void => {
+app.get('/health', (_req, res) => {
   res.status(200).json({ status: 'ok' });
 });
 
 app.use('/api/v1/incidents', incidentRoutes);
 
-// Error handling middleware (must be last)
-app.use(
-  (err: Error, _req: Request, res: Response, _next: NextFunction): void => {
-    if (err.message === 'An incident with this title already exists') {
-      res.status(409).json({ error: err.message });
-      return;
-    }
-
-    res.status(500).json({ error: 'Internal server error' });
-  }
-);
+// Error handling middleware must be last
+app.use(errorMiddleware);
 
 export default app;

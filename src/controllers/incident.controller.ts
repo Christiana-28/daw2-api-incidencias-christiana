@@ -1,9 +1,19 @@
 import type { Request, Response, NextFunction } from 'express';
+import type { CreateIncidentInput } from '../interfaces/incident.interface.js';
+import { HttpError } from '../errors/http.error.js';
 import * as incidentService from '../services/incident.service.js';
 
-export const getAllIncidents = (_req: Request, res: Response): void => {
-  const incidents = incidentService.getAllIncidents();
-  res.status(200).json({ data: incidents });
+export const getAllIncidents = (
+  _req: Request,
+  res: Response,
+  next: NextFunction
+): void => {
+  try {
+    const incidents = incidentService.getAllIncidents();
+    res.status(200).json({ data: incidents });
+  } catch (error) {
+    next(error);
+  }
 };
 
 export const getIncidentById = (
@@ -11,41 +21,28 @@ export const getIncidentById = (
   res: Response,
   next: NextFunction
 ): void => {
-  const id = Number(req.params.id);
+  try {
+    const id = Number(req.params.id);
 
-  if (!Number.isInteger(id) || id <= 0) {
-    res.status(400).json({ error: 'Invalid incident ID' });
-    return;
+    if (!Number.isInteger(id) || id <= 0) {
+      next(new HttpError('Invalid incident ID', 400));
+      return;
+    }
+
+    const incident = incidentService.getIncidentById(id);
+    res.status(200).json({ data: incident });
+  } catch (error) {
+    next(error);
   }
-
-  const incident = incidentService.getIncidentById(id);
-
-  if (!incident) {
-    res.status(404).json({ error: 'Incident not found' });
-    return;
-  }
-
-  res.status(200).json({ data: incident });
 };
 
 export const createIncident = (
-  req: Request,
+  req: Request<Record<string, string>, unknown, CreateIncidentInput>,
   res: Response,
   next: NextFunction
 ): void => {
   try {
-    const { title, priority } = req.body;
-
-    if (
-      typeof title !== 'string' ||
-      title.trim().length === 0 ||
-      (priority !== 'low' && priority !== 'high')
-    ) {
-      res.status(400).json({ error: 'Invalid incident data' });
-      return;
-    }
-
-    const incident = incidentService.createIncident({ title, priority });
+    const incident = incidentService.createIncident(req.body);
     res.status(201).json({ data: incident });
   } catch (error) {
     next(error);
