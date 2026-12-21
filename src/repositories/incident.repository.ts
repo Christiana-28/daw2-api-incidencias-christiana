@@ -3,7 +3,7 @@ import type {
   CreateIncidentInput,
 } from '../interfaces/incident.interface.js';
 
-let incidents: IIncident[] = [
+const incidents: IIncident[] = [
   {
     id: 1,
     title: 'Proyector sin señal',

@@ -1,0 +1,98 @@
+
+### 1. Health check
+GET http://localhost:3000/health
+
+
+### 2. Get all incidents
+GET http://localhost:3000/api/v1/incidents
+
+
+### 3. Get incident by ID
+GET http://localhost:3000/api/v1/incidents/1
+
+
+### 4. Incident not found
+GET http://localhost:3000/api/v1/incidents/9999
+
+
+### 5. Create a valid incident
+POST http://localhost:3000/api/v1/incidents
+Content-Type: application/json
+
+{
+  "title": "Teclado del puesto 7",
+  "priority": "high"
+}
+
+
+### 6. Empty title
+POST http://localhost:3000/api/v1/incidents
+Content-Type: application/json
+
+{
+  "title": "   ",
+  "priority": "high"
+}
+
+
+
+### 7. Invalid priority
+POST http://localhost:3000/api/v1/incidents
+Content-Type: application/json
+
+{
+  "title": "Broken keyboard",
+  "priority": "urgent"
+}
+
+
+### 8. Duplicate incident
+POST http://localhost:3000/api/v1/incidents
+Content-Type: application/json
+
+{
+  "title": "  TECLADO DEL PUESTO 7  ",
+  "priority": "high"
+}
+
+
+### 9. Missing request body
+POST http://localhost:3000/api/v1/incidents
+Content-Type: application/json
+
+
+### 10. Malformed JSON
+POST http://localhost:3000/api/v1/incidents
+Content-Type: application/json
+
+{
+  "title": "Broken keyboard",
+  "priority": "high",
+```
+
+Notice that the JSON is incomplete. It has no closing brace.
+
+Click **Send Request**.
+
+Expected:
+
+<badge color="warning">400 Bad Request</badge>
+
+```json
+{
+  "error": "Invalid JSON body"
+}
+```
+
+## Step 31 – Test missing fields
+
+One more test to verify Joi:
+
+<CodeBlock language="http" editable>
+### 11. Missing priority
+POST http://localhost:3000/api/v1/incidents
+Content-Type: application/json
+
+{
+  "title": "Broken mouse"
+}
